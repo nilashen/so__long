@@ -5,6 +5,13 @@
 /* PROJECT INCLUDES */
 # include "../lib/MLX42/include/MLX42/MLX42.h"
 # include "../lib/Libft/libft.h"
+# include "../lib/ft_printf/ft_printf.h"
+# include "../lib/get_next_line/get_next_line.h"
+
+/* STANDARD LIBRARIES */
+# include <stdlib.h>
+# include <unistd.h>
+# include <fcntl.h>
 
 /* DATA STRUCTURES */
 typedef struct s_game_state
@@ -16,7 +23,7 @@ typedef struct s_game_state
 	struct s_sprites	*img;
     int					count;
 	int					finish_game;
-
+	int					fd;
 }	t_game_state;
 
 typedef struct s_player_position
@@ -41,4 +48,7 @@ typedef struct s_map_data
 void	validate_args(int argc, char **argv);
 void    ft_error(char *msg);
 void    init_game_state(t_game_state *controller);
+void 	open_map_file(t_game_state *controller, char *filename);
+void 	parse_map_file(t_game_state *controller);
+void	count_map_dimensions(t_game_state *controller);
 #endif
