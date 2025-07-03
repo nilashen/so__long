@@ -58,4 +58,9 @@ int		validate_walls_and_components(t_game_state *controller);
 int 	check_border_walls(t_game_state *controller, int i, int j);
 void 	count_elements(t_game_state *controller, int i, int j);
 void 	ft_error_and_clean(char *msg, t_game_state *controller);
+int 	validate_path_solvable(t_game_state *controller);
+char	**create_temp_map(t_game_state *controller);
+void 	flood_fill(char **map, int col, int row, int rows, int cols);
+void 	count_reachable_items(t_game_state *controller, char **temp_map, 
+                          			int *items_found, int *exit_found);
 #endif

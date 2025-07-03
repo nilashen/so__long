@@ -11,6 +11,8 @@ void validate_map(t_game_state *controller)
 {
     if (!validate_map_structure(controller))
         ft_error_and_clean("Invalid map", controller);
+    if (!validate_path_solvable(controller))
+        ft_error_and_clean("No valid path", controller);
 }
 
 int main(int argc, char **argv)
