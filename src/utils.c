@@ -34,3 +34,9 @@ void init_game_state(t_game_state *controller)
     controller->count = 0;
     controller->finish_game = 0;
 }
+void ft_error_and_clean(char *msg, t_game_state *controller)
+{
+    ft_printf("Error\n%s\n", msg);
+    clean_up(controller);
+    exit(1);
+}

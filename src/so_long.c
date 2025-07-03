@@ -7,6 +7,11 @@ void open_map_file(t_game_state *controller, char *filename)
     if (controller->fd < 0)
         ft_error("Error opening map file");
 }
+void validate_map(t_game_state *controller)
+{
+    if (!validate_map_structure(controller))
+        ft_error_and_clean("Invalid map", controller);
+}
 
 int main(int argc, char **argv)
 {
@@ -17,4 +22,5 @@ int main(int argc, char **argv)
     open_map_file(&controller, argv[1]);
     parse_map_file(&controller);
     close(controller.fd);
+    validate_map(&controller);
 }

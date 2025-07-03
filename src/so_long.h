@@ -51,4 +51,11 @@ void    init_game_state(t_game_state *controller);
 void 	open_map_file(t_game_state *controller, char *filename);
 void 	parse_map_file(t_game_state *controller);
 void	count_map_dimensions(t_game_state *controller);
+void 	validate_map(t_game_state *controller);
+int		validate_map_structure(t_game_state *controller);
+int 	verify_rect_shape(t_game_state *controller);
+int		validate_walls_and_components(t_game_state *controller);
+int 	check_border_walls(t_game_state *controller, int i, int j);
+void 	count_elements(t_game_state *controller, int i, int j);
+void 	ft_error_and_clean(char *msg, t_game_state *controller);
 #endif
