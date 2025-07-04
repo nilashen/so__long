@@ -13,6 +13,13 @@
 # include <unistd.h>
 # include <fcntl.h>
 
+
+/* CONFIGURATION CONSTANTS */
+# define TILE_WIDTH 50
+# define TILE_HEIGHT 50
+# define MAX_MAP_WIDTH  2500
+# define MAX_MAP_HEIGHT 2500
+
 /* DATA STRUCTURES */
 typedef struct s_game_state
 {
@@ -43,6 +50,26 @@ typedef struct s_map_data
 	int		exit_count;
 }	t_map_data;
 
+typedef struct s_textures
+{
+	mlx_texture_t	*wall;
+	mlx_texture_t	*walkway;
+	mlx_texture_t	*character;
+	mlx_texture_t	*item;
+	mlx_texture_t	*door_locked;
+	mlx_texture_t	*door_unlocked;
+}	t_textures;
+
+typedef struct s_sprites
+{
+	mlx_image_t	*wall;
+	mlx_image_t	*walkway;
+	mlx_image_t	*character;
+	mlx_image_t	*item;
+	mlx_image_t	*door_locked;
+	mlx_image_t	*door_unlocked;
+}	t_sprites;
+
 /* FUNCTION PROTOTYPES */
 
 void	validate_args(int argc, char **argv);
@@ -63,4 +90,7 @@ char	**create_temp_map(t_game_state *controller);
 void 	flood_fill(char **map, int col, int row, int rows, int cols);
 void 	count_reachable_items(t_game_state *controller, char **temp_map, 
                           			int *items_found, int *exit_found);
+void 	setup_game_graphics(t_game_state *controller);
+void 	load_textures(t_game_state *controller);
+void 	generate_sprite_images(t_game_state *controller);
 #endif

@@ -25,4 +25,5 @@ int main(int argc, char **argv)
     parse_map_file(&controller);
     close(controller.fd);
     validate_map(&controller);
+    setup_game_graphics(&controller);
 }
