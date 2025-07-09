@@ -28,6 +28,56 @@ void generate_sprite_images(t_game_state *controller)
         ft_error_and_clean("Failed to create images", controller);
 }
 
+static void render_map(t_game_state *controller) 
+{
+    render_tile(controller);
+    render_player(controller);
+}
+
+static void render_tile(t_game_state *controller) 
+{
+    int i = 0;
+    int j;
+    
+    while (i < controller->map.height) 
+    {
+        j = 0;
+        while (j < controller->map.width) 
+        {
+            mlx_image_to_window(controller->display, controller->img->walkway, j * TILE_WIDTH, i * TILE_HEIGHT);
+            if (controller->map.grid[i][j] == '1')
+                mlx_image_to_window(controller->display, controller->img->wall, j * TILE_WIDTH, i * TILE_HEIGHT);
+            else if (controller->map.grid[i][j] == 'E')
+            {
+                mlx_image_to_window(controller->display, controller->img->door_unlocked, j * TILE_WIDTH, i * TILE_HEIGHT);
+                mlx_image_to_window(controller->display, controller->img->door_locked, j * TILE_WIDTH, i * TILE_HEIGHT);
+            }
+            else if (controller->map.grid[i][j] == 'C')
+                mlx_image_to_window(controller->display, controller->img->item, j * TILE_WIDTH, i * TILE_HEIGHT);
+            j++;
+        }
+        i++;
+    }
+}
+
+static void render_player(t_game_state *controller) 
+{
+    int i = 0;
+    int j;
+    
+    while (i < controller->map.height) 
+    {
+        j = 0;
+        while (j < controller->map.width) 
+        {
+            if (controller->map.grid[i][j] == 'P')
+                mlx_image_to_window(controller->display, controller->img->character, j * TILE_WIDTH, i * TILE_HEIGHT);
+            j++;
+        }
+        i++;
+    }
+}
+
 void setup_game_graphics(t_game_state *controller)
 {
     int width = controller->map.width * TILE_WIDTH;
@@ -38,5 +88,6 @@ void setup_game_graphics(t_game_state *controller)
         ft_error_and_clean("Failed to initialize MLX", controller);
     load_textures(controller);
     generate_sprite_images(controller);
+    render_map(controller);
 }
 

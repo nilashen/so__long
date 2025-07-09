@@ -93,4 +93,16 @@ void 	count_reachable_items(t_game_state *controller, char **temp_map,
 void 	setup_game_graphics(t_game_state *controller);
 void 	load_textures(t_game_state *controller);
 void 	generate_sprite_images(t_game_state *controller);
+void	handle_keyboard_input(mlx_key_data_t keydata, void *param);
+void 	clean_up(t_game_state *controller);
+void 	free_map(t_game_state *controller);
+void 	release_texture_memory(t_game_state *controller);
+void	release_image_memory(t_game_state *controller);
+void	get_new_position(int key, int *next_col, int *next_row);
+int 	check_valid_move(t_game_state *controller, int col, int row);
+void 	execute_move(t_game_state *controller, int next_col, int next_row);
+void	update_char_position(t_game_state *controller, int next_col, int next_row);
+void 	collect_item(t_game_state *controller, int row, int col);
+void 	complete_level(t_game_state *controller);
+
 #endif

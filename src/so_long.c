@@ -26,4 +26,5 @@ int main(int argc, char **argv)
     close(controller.fd);
     validate_map(&controller);
     setup_game_graphics(&controller);
+    mlx_key_hook(controller.display, handle_keyboard_input, &controller);
 }
