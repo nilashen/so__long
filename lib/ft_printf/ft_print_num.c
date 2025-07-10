@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 14:10:34 by nashena           #+#    #+#             */
-/*   Updated: 2025/03/29 14:40:55 by nashena          ###   ########.fr       */
+/*   Updated: 2025/04/01 09:58:36 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,7 @@ int	ft_print_id(int num)
 	print_count = 0;
 	if (num == -2147483648)
 	{
-		write (1, "-", 1);
-		write (1, "2147483648", 10);
+		write (1, "-2147483648", 11);
 		return (11);
 	}
 	if (num < 0)

@@ -6,7 +6,7 @@
 #    By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/03/10 11:40:41 by nashena           #+#    #+#              #
-#    Updated: 2025/03/19 13:47:28 by nashena          ###   ########.fr        #
+#    Updated: 2025/03/22 12:56:03 by nashena          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -62,7 +62,7 @@ $(NAME): $(OBJS)
 all: $(NAME)
 
 clean: 
-	rm -f *.o
+	rm -f $(OBJS)
 
 fclean: clean
 	rm -f $(NAME)

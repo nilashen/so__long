@@ -3,26 +3,33 @@ NAME = so_long
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
+
 SRC_DIR = src
 SRCS = $(SRC_DIR)/so_long.c \
        $(SRC_DIR)/map_loader.c \
        $(SRC_DIR)/path_finder.c \
        $(SRC_DIR)/render.c \
        $(SRC_DIR)/game_logic.c \
-       $(SRC_DIR)/utils.c
-
+       $(SRC_DIR)/utils.c \
+	   $(SRC_DIR)/get_next_line.c \
+	   $(SRC_DIR)/get_next_line_utils.c
 OBJS = $(SRCS:.c=.o)
 
-LIBFT_DIR = lib/Libft
+LIBFT_DIR = lib/libft
 LIBFT = $(LIBFT_DIR)/libft.a
 
+
+PRINTF_DIR = lib/ft_printf
+PRINTF = $(PRINTF_DIR)/libftprintf.a
 MLX_DIR = lib/MLX42
 MLX = $(MLX_DIR)/build/libmlx42.a
 
-LIBS := $(MLX) $(LIBFT) -ldl -lglfw -pthread -lm
+LIBS := $(MLX) $(LIBFT) $(PRINTF) -ldl -lglfw -pthread -lm
 HEADERS := -Iinclude -I$(MLX_DIR)/include -I$(LIBFT_DIR)/include
 
-all: $(MLX) $(LIBFT) $(NAME)
+
+
+all: $(MLX) $(LIBFT) $(PRINTF) $(NAME)
 
 $(NAME): $(OBJS)
 	$(CC) $(OBJS) $(LIBS) -o $(NAME)
@@ -32,6 +39,9 @@ $(NAME): $(OBJS)
 
 $(LIBFT):
 	make -C $(LIBFT_DIR)
+
+$(PRINTF):
+	make -C $(PRINTF_DIR)
 
 $(MLX):
 	cmake -B $(MLX_DIR)/build -S $(MLX_DIR)

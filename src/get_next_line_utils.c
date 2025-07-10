@@ -6,11 +6,11 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 15:01:26 by nashena           #+#    #+#             */
-/*   Updated: 2025/04/25 15:09:54 by nashena          ###   ########.fr       */
+/*   Updated: 2025/07/10 19:28:01 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "so_long.h"
 
 size_t	ft_strlen(const char *s)
 {
@@ -41,15 +41,26 @@ char	*ft_strchr(const char *s, int c)
 
 void	*ft_memcpy(void *dst, const void *src, size_t n)
 {
-	size_t	i;
+	unsigned char	*temp_dst;
+	unsigned char	*temp_src;
+	size_t			dst_index;
+	size_t			src_index;
 
-	if (!dst && !src)
+	temp_dst = (unsigned char *)dst;
+	temp_src = (unsigned char *)src;
+	if (dst == NULL && src == NULL)
 		return (NULL);
-	i = 0;
-	while (i < n)
+	if (n == 0)
+		return (dst);
+	dst_index = 0;
+	src_index = 0;
+	while (n > 0)
 	{
-		((unsigned char *)dst)[i] = ((unsigned char *)src)[i];
-		i++;
+		if (*(temp_dst + dst_index) != *(temp_src + src_index))
+			*(temp_dst + dst_index) = *(temp_src + src_index);
+		dst_index++;
+		src_index++;
+		n--;
 	}
 	return (dst);
 }

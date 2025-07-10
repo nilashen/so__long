@@ -4,14 +4,18 @@
 
 /* PROJECT INCLUDES */
 # include "../lib/MLX42/include/MLX42/MLX42.h"
-# include "../lib/Libft/libft.h"
+# include "../lib/libft/libft.h"
 # include "../lib/ft_printf/ft_printf.h"
-# include "../lib/get_next_line/get_next_line.h"
+// # include "../lib/get_next_line/get_next_line.h"
 
 /* STANDARD LIBRARIES */
 # include <stdlib.h>
 # include <unistd.h>
 # include <fcntl.h>
+
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 5
+# endif
 
 
 /* CONFIGURATION CONSTANTS */
@@ -21,6 +25,23 @@
 # define MAX_MAP_HEIGHT 2500
 
 /* DATA STRUCTURES */
+typedef struct s_map_data
+{
+	char	**grid;
+	int		width;
+	int		height;
+	int		total_items;
+	int		character_count;
+	int		exit_count;
+}	t_map_data;
+
+typedef struct s_player_position
+{
+	int					col;
+	int					row;
+	unsigned int		move_count;
+}	t_player_position;
+
 typedef struct s_game_state
 {
     mlx_t				*display;
@@ -33,22 +54,7 @@ typedef struct s_game_state
 	int					fd;
 }	t_game_state;
 
-typedef struct s_player_position
-{
-	int					col;
-	int					row;
-	unsigned int		move_count;
-}	t_player_position;
 
-typedef struct s_map_data
-{
-    char	**grid;
-	int		width;
-	int		height;
-    int		total_items;
-	int		character_count;
-	int		exit_count;
-}	t_map_data;
 
 typedef struct s_textures
 {
@@ -104,5 +110,16 @@ void 	execute_move(t_game_state *controller, int next_col, int next_row);
 void	update_char_position(t_game_state *controller, int next_col, int next_row);
 void 	collect_item(t_game_state *controller, int row, int col);
 void 	complete_level(t_game_state *controller);
+void 	free_temp_map(char **temp_map, int rows);
+
+
+
+
+char	*get_next_line(int fd);
+size_t	ft_strlen(const char *s);
+char	*ft_strchr(const char *s, int c);
+void	*ft_memcpy(void *dst, const void *src, size_t n);
+char	*ft_strjoin(char const *temp_storage, char const *buffer);
+
 
 #endif

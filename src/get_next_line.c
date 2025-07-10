@@ -6,11 +6,11 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 15:01:31 by nashena           #+#    #+#             */
-/*   Updated: 2025/04/25 15:02:16 by nashena          ###   ########.fr       */
+/*   Updated: 2025/07/10 19:27:46 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "so_long.h"
 
 char	*ft_update_stash(int fd, char *temp_storage, ssize_t *read_count)
 {

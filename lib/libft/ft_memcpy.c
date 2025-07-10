@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/10 11:07:44 by nashena           #+#    #+#             */
-/*   Updated: 2025/03/19 14:01:15 by nashena          ###   ########.fr       */
+/*   Updated: 2025/06/22 16:51:19 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,26 +14,21 @@
 
 void	*ft_memcpy(void *dst, const void *src, size_t n)
 {
-	unsigned char	*temp_dst;
-	unsigned char	*temp_src;
-	size_t			dst_index;
-	size_t			src_index;
+	unsigned char		*d_ptr;
+	const unsigned char	*s_ptr;
+	size_t				i;
 
-	temp_dst = (unsigned char *)dst;
-	temp_src = (unsigned char *)src;
-	if (dst == NULL && src == NULL)
+	if (!dst && !src)
 		return (NULL);
 	if (n == 0)
 		return (dst);
-	dst_index = 0;
-	src_index = 0;
-	while (n > 0)
+	d_ptr = (unsigned char *)dst;
+	s_ptr = (const unsigned char *)src;
+	i = 0;
+	while (i < n)
 	{
-		if (*(temp_dst + dst_index) != *(temp_src + src_index))
-			*(temp_dst + dst_index) = *(temp_src + src_index);
-		dst_index++;
-		src_index++;
-		n--;
+		d_ptr[i] = s_ptr[i];
+		i++;
 	}
 	return (dst);
 }

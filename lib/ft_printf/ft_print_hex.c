@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 14:10:29 by nashena           #+#    #+#             */
-/*   Updated: 2025/03/31 12:03:12 by nashena          ###   ########.fr       */
+/*   Updated: 2025/04/01 09:56:21 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,6 @@ int	ft_puthex(unsigned int num, const char *str)
 		hex_str = "0123456789abcdef";
 	else if (*str == 'X')
 		hex_str = "0123456789ABCDEF";
-	else
-		return (0);
 	print_count = 0;
 	nb = (unsigned int)num;
 	if (nb == 0)

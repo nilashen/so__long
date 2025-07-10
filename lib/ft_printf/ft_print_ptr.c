@@ -6,13 +6,13 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 14:10:38 by nashena           #+#    #+#             */
-/*   Updated: 2025/03/29 13:07:35 by nashena          ###   ########.fr       */
+/*   Updated: 2025/04/01 10:03:38 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_printptr(uintptr_t pnum)
+int	ft_printptr(unsigned long pnum)
 {
 	int		print_count;
 	char	*hex_str;
@@ -27,15 +27,15 @@ int	ft_printptr(uintptr_t pnum)
 
 int	ft_putptr(void *pnum)
 {
-	int			print_count;
-	uintptr_t	address;
+	int				print_count;
+	unsigned long	address;
 
-	address = (uintptr_t)pnum;
+	address = (unsigned long)pnum;
 	print_count = 0;
 	print_count += write(1, "0x", 2);
 	if (address == 0)
 	{
-		print_count += write (1, "0", 1);
+		print_count += write(1, "0", 1);
 		return (print_count);
 	}
 	print_count += ft_printptr(address);

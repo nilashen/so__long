@@ -28,11 +28,7 @@ void generate_sprite_images(t_game_state *controller)
         ft_error_and_clean("Failed to create images", controller);
 }
 
-static void render_map(t_game_state *controller) 
-{
-    render_tile(controller);
-    render_player(controller);
-}
+
 
 static void render_tile(t_game_state *controller) 
 {
@@ -76,6 +72,12 @@ static void render_player(t_game_state *controller)
         }
         i++;
     }
+}
+
+static void render_map(t_game_state *controller) 
+{
+    render_tile(controller);
+    render_player(controller);
 }
 
 void setup_game_graphics(t_game_state *controller)
