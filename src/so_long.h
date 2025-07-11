@@ -6,7 +6,6 @@
 # include "../lib/MLX42/include/MLX42/MLX42.h"
 # include "../lib/libft/libft.h"
 # include "../lib/ft_printf/ft_printf.h"
-// # include "../lib/get_next_line/get_next_line.h"
 
 /* STANDARD LIBRARIES */
 # include <stdlib.h>
@@ -19,8 +18,8 @@
 
 
 /* CONFIGURATION CONSTANTS */
-# define TILE_WIDTH 50
-# define TILE_HEIGHT 50
+# define TILE_WIDTH 32
+# define TILE_HEIGHT 32
 # define MAX_MAP_WIDTH  2500
 # define MAX_MAP_HEIGHT 2500
 
@@ -111,15 +110,12 @@ void	update_char_position(t_game_state *controller, int next_col, int next_row);
 void 	collect_item(t_game_state *controller, int row, int col);
 void 	complete_level(t_game_state *controller);
 void 	free_temp_map(char **temp_map, int rows);
-
-
-
-
 char	*get_next_line(int fd);
 size_t	ft_strlen(const char *s);
 char	*ft_strchr(const char *s, int c);
 void	*ft_memcpy(void *dst, const void *src, size_t n);
 char	*ft_strjoin(char const *temp_storage, char const *buffer);
+
 
 
 #endif
