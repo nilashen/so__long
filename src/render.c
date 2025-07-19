@@ -6,7 +6,7 @@
 /*   By: nashena <nashena@student.42heilbronn.de    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/17 16:38:10 by nashena           #+#    #+#             */
-/*   Updated: 2025/07/17 16:38:11 by nashena          ###   ########.fr       */
+/*   Updated: 2025/07/19 12:34:43 by nashena          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,7 @@ void setup_game_graphics(t_game_state *controller)
 {
     int width = controller->map.width * TILE_WIDTH;
     int height = controller->map.height * TILE_HEIGHT;
-
+	mlx_set_setting(MLX_STRETCH_IMAGE,true);
     controller->display = mlx_init(width, height, "so_long", true);
     if (!controller->display)
         ft_error_and_clean("Failed to initialize MLX", controller);
