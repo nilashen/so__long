@@ -19,9 +19,13 @@ SRCS         = src/so_long.c \
                src/path_finder.c \
                src/render.c \
                src/game_logic.c \
-               src/utils.c \
+               src/initialize_utils.c \
                src/get_next_line.c \
-               src/get_next_line_utils.c
+               src/get_next_line_utils.c \
+			   src/char_pos_utils.c \
+			   src/map_validator.c \
+			   src/error_handler.c \
+			   src/clean_up_utils.c \
 
 OBJS         = $(SRCS:.c=.o)
 
